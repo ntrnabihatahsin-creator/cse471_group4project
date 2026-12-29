@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Google Forms import · ReconcileX{% endblock %}{% block body %}
+{{ ui.title("Import from Google Forms", "Rows that are ready are ticked. Rows with a problem are never imported.", phones=rows|selectattr('phone')|list) }}
+<form method="post" class="card-x table-responsive">{{ csrf_field() }}<table class="table"><thead><tr><th></th><th>Customer</th><th>Products</th><th class="text-end">Advance</th><th>Check</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><input type="checkbox" name="row" value="{{ r.id }}" aria-label="Import {{ r.name }}" {{ 'disabled' if r.problem else 'checked' }}></td><td>{{ r.name or 'Unnamed' }}<br><small class="sub">{{ r.phone|mask }}</small></td>
+<td>{% for p, n in r.lines %}{{ n }} × {{ p.label }}<br>{% else %}{{ r.product }}{% endfor %}</td><td class="text-end">{{ r.advance|tk }}</td><td><span class="tag {{ 'warn' if r.problem }}">{{ r.problem or 'Ready' }}</span></td></tr>
+{% else %}<tr><td colspan="5" class="sub">This form has no answers yet.</td></tr>{% endfor %}</tbody></table>
+<button class="btn btn-brand">Import ticked orders</button></form>{% endblock %}
