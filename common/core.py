@@ -31,7 +31,7 @@ app.config.update(
     # Neon shares its connections, so a query remembered on one may be missing on the next: None turns remembering off
     SQLALCHEMY_ENGINE_OPTIONS={"pool_pre_ping": True, "connect_args": {"prepare_threshold": None}} if ONLINE
     else {"connect_args": {"timeout": 60}},    # SQLite saves one at a time: wait while a sample shop is being made
-    MAX_CONTENT_LENGTH=20 * 1024 * 1024,
+    MAX_CONTENT_LENGTH=4 * 1024 * 1024,        # Vercel refuses more than 4.5 MB, so stop earlier with a clear message
     SEND_FILE_MAX_AGE_DEFAULT=7 * 24 * 3600,   # browsers keep CSS and fonts for a week
     SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
     SESSION_COOKIE_SECURE=os.environ.get("HTTPS") == "1",
@@ -277,7 +277,7 @@ def not_found(error):
 
 @app.errorhandler(413)
 def too_big(error):
-    return error_page(413, "That file is too large", "Upload images of up to 20 MB in total.")
+    return error_page(413, "That file is too large", "Upload images of up to 4 MB in total. Send fewer at a time, or smaller ones.")
 
 
 @app.errorhandler(500)
