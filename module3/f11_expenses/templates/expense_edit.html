@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Edit expense · ReconcileX{% endblock %}{% block body %}{{ ui.title("Edit expense") }}<form method="post" class="card-x row g-2 mx-0 mb-3">{{ csrf_field() }}{% include "expense_form.html" %}<div class="col-12"><button class="btn btn-brand">Save</button></div></form>
+{{ ui.post(url_for('expense_edit', id=e.id), 'Delete expense', ask='Delete this expense? If it repeats every month, it stops. The audit log keeps a note of it.', fields={'act':'delete'}) }}{% endblock %}
