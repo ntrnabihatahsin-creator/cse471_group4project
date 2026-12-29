@@ -1,0 +1,14 @@
+{% import "ui.html" as ui with context %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin · ReconcileX</title>
+<link rel="icon" href="{{ url_for('static', filename='icon.svg') }}">
+<link href="{{ url_for('static', filename='bootstrap.min.css') }}" rel="stylesheet"><link href="{{ url_for('static', filename='style.css', v=style_version) }}" rel="stylesheet"></head><body>
+<header class="topbar"><b>ReconcileX · Admin</b><form method="post" action="{{ url_for('logout') }}">{{ csrf_field() }}<button class="btn btn-sm btn-line">Sign out</button></form></header>
+<main class="content mx-auto"><h1>All shops</h1><p class="sub">You see counts only, never a shop's orders, customers or money.</p>
+{% for colour, text in get_flashed_messages(with_categories=true) %}<div class="alert alert-{{ colour }} py-2" role="status">{{ text }}</div>{% endfor %}
+<div class="row g-3 mb-3">{% for label, value in totals %}<div class="col-6 col-md-3"><div class="card-x stat h-100"><div class="l">{{ label }}</div><div class="v">{{ value }}</div></div></div>{% endfor %}</div>
+<div class="card-x table-responsive mb-3"><h2 class="h5">Shops</h2><table class="table mb-0"><thead><tr><th>Shop</th><th>Since</th><th>Last used</th><th class="text-end">Orders</th><th class="text-end">Payments</th><th>Status</th><th>Action</th></tr></thead><tbody>
+{% for s in shops %}<tr><td><b>{{ s.shop }}</b>{{ ' (demo)' if s.is_demo }}<br><small class="sub">{{ s.email }}</small></td><td>{{ s.created|dt }}</td><td>{{ s.last_seen|dt if s.last_seen else 'Not yet' }}</td><td class="text-end">{{ orders.get(s.id, 0) }}</td><td class="text-end">{{ payments.get(s.id, 0) }}</td>
+<td>{% if s.paused %}<span class="tag bad">Paused</span>{% else %}<span class="tag">Active</span>{% endif %}</td>
+<td>{% if s.paused %}{{ ui.post(url_for('admin_shop', id=s.id, act='reactivate'), 'Reactivate') }}{% else %}{{ ui.post(url_for('admin_shop', id=s.id, act='pause'), 'Pause', ask='Pause this shop? The owner cannot sign in until you reactivate it. No records are deleted.') }}{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="sub">No shops yet.</td></tr>{% endfor %}</tbody></table></div>
+<div class="card-x"><h2 class="h5">System</h2>{% for name, state in health.items() %}<div class="d-flex justify-content-between mb-1"><span>{{ name }}</span><span class="tag {{ 'gray' if state == 'Not connected' }}">{{ state }}</span></div>{% endfor %}<p class="sub small mt-2 mb-0">“Key set” means that the key is there. It does not prove that the service answers.</p></div></main>
+<script src="{{ url_for('static', filename='app.js', v=style_version) }}" defer></script></body></html>

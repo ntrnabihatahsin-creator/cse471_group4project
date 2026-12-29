@@ -1,0 +1,33 @@
+# Render reads this file: New > Blueprint > choose this repository.
+services:
+  - type: web
+    name: reconcilex
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL          # from Neon
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: TASK_KEY              # copy this value into the GitHub secret TASK_KEY
+        generateValue: true
+      - key: HTTPS
+        value: "1"
+      - key: DEMO_SHOP
+        value: "1"
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_SENDER
+        sync: false
+      - key: OCRSPACE_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY        # Ask AI and Read with AI
+        sync: false
+      - key: GOOGLE_SERVICE_ACCOUNT
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

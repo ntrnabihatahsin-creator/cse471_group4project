@@ -1,0 +1,16 @@
+# Every day: alerts for each shop. On the first run of a month: last month's report by email and to Google Sheets.
+name: Daily alerts
+on:
+  schedule:
+    - cron: "17 3 * * *"        # 9:17 in the morning in Dhaka (3:17 UTC)
+  workflow_dispatch:            # the "Run workflow" button
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wake the website and run its daily task
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          TASK_KEY: ${{ secrets.TASK_KEY }}
+        run: |
+          curl --fail --silent --show-error --retry 6 --retry-all-errors --retry-delay 20 --max-time 170 -X POST -H "X-Task-Key: $TASK_KEY" "$SITE_URL/tasks/daily"

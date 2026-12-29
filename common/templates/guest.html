@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ heading }} · ReconcileX</title>
+<meta name="description" content="ReconcileX helps online sellers match orders with payments, stock and profit.">
+<link rel="icon" href="{{ url_for('static', filename='icon.svg') }}">
+<link href="{{ url_for('static', filename='bootstrap.min.css') }}" rel="stylesheet"><link href="{{ url_for('static', filename='style.css', v=style_version) }}" rel="stylesheet"></head>
+<body><div class="row g-0"><div class="col-lg-6 login-l">
+ <div class="brand p-0"><span class="logo"><i class="bi bi-arrow-left-right" aria-hidden="true"></i></span><span>Reconcile<b>X</b></span></div>
+ <p class="big">Know where every taka is.</p><p class="fs-5" style="color:#b9e3d8">Orders, payments, stock, suppliers and profit for online sellers, in one place.</p></div>
+<main class="col-lg-6 d-flex align-items-center"><div class="p-4 p-lg-5 w-100" style="max-width:480px;margin:auto">
+ <h1 class="h2">{{ heading }}</h1>
+ {% for colour, text in get_flashed_messages(with_categories=true) %}<div class="alert alert-{{ colour }} py-2" role="status">{{ text }}</div>{% endfor %}
+ {% block body %}{% endblock %}
+</div></main></div><script src="{{ url_for('static', filename='app.js', v=style_version) }}" defer></script></body></html>

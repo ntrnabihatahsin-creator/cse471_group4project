@@ -1,0 +1,3 @@
+{% set heading = "Choose a new password" %}{% extends "guest.html" %}{% block body %}
+<form method="post">{{ csrf_field() }}<label class="form-label" for="password">New password (at least 8 characters)</label><input id="password" name="password" type="password" minlength="8" autocomplete="new-password" class="form-control mb-3" required>
+<button class="btn btn-brand w-100 py-2">Save the new password</button></form>{% endblock %}

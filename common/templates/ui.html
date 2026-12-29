@@ -1,0 +1,71 @@
+{# Small building blocks used by every page. #}
+{% macro post(url, label, style="btn-line", ask="", fields={}) %}
+<form method="post" action="{{ url }}" class="d-inline"{% if ask %} data-ask="{{ ask }}"{% endif %}>{{ csrf_field() }}
+{% for name, value in fields.items() %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+<button class="btn btn-sm {{ style }}">{{ label }}</button></form>
+{% endmacro %}
+
+{% macro field(label, name, value="", type="text", col="col-md-4", hint="", extra="") %}
+<div class="{{ col }}"><label class="form-label" for="f-{{ name }}">{{ label }}</label>
+<input class="form-control" id="f-{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ value if value is not none else '' }}"{% if type == 'number' %} step="any"{% endif %} {{ extra|safe }}>
+{% if hint %}<small class="sub">{{ hint }}</small>{% endif %}</div>
+{% endmacro %}
+
+{% macro who(source) %}
+{# Two very different things: a proof waits, a wallet record counts as money received #}
+<fieldset class="who"><legend class="form-label fs-6">Who sent this?</legend>
+<label><input type="radio" name="source" value="buyer" {{ 'checked' if source != 'merchant' }}><span><b>A customer's proof</b><small>Their screenshot or message. It waits until you confirm it.</small></span></label>
+<label><input type="radio" name="source" value="merchant" {{ 'checked' if source == 'merchant' }}><span><b>My own wallet record</b><small>From your own wallet. It counts as money received.</small></span></label></fieldset>
+{% endmacro %}
+
+{% macro image_note() %}<small class="sub d-block mb-2">{% if user.cloud_ocr %}Images are sent to OCR.space, an outside service, to read their text. You can turn this off in <a href="{{ url_for('settings_page') }}">Settings</a>.{% else %}Images are read on this website's own computer. Online reading is often better: <a href="{{ url_for('settings_page') }}">Settings</a>.{% endif %}</small>{% endmacro %}
+
+{% macro status(name) %}<span class="tag {{ {'new':'gray','cancelled':'gray','returned':'bad','dispatched':'warn'}.get(name, '') }}">{{ name|capitalize }}</span>{% endmacro %}
+
+{% macro proof(name) %}<span class="tag {{ {'Confirmed':'','Not confirmed yet':'warn','No transaction ID':'warn','Rejected':'gray'}.get(name, 'bad') }}">{{ name }}</span>{% endmacro %}
+
+{% macro trail(o) %}
+{# The money trail: where every taka of this order is right now #}
+{% if o.active and o.total %}
+<div class="trail" role="img" aria-label="Received {{ o.received|tk }}, with courier {{ o.held|tk }}, still due {{ o.due|tk }}">
+{% if o.received %}<i class="got" style="flex:{{ o.received }}"></i>{% endif %}{% if o.held %}<i class="held" style="flex:{{ o.held }}"></i>{% endif %}{% if o.due %}<i class="due" style="flex:{{ o.due }}"></i>{% endif %}</div>
+<div class="trail-key"><span class="got">Received {{ o.received|tk }}</span><span class="held">With courier {{ o.held|tk }}</span><span class="due">Still due {{ o.due|tk }}</span></div>
+{% endif %}{% endmacro %}
+
+{# The bar under a long list: how many records there are, and buttons to move between pages. #}
+{% macro search(text, about) %}<form class="d-flex gap-2 mb-3" role="search"><input name="search" type="search" class="form-control" style="max-width:24rem" maxlength="60" value="{{ text }}" placeholder="{{ about }}" aria-label="Search: {{ about }}"><button class="btn btn-line">Search</button>{% if text %}<a class="btn btn-line" href="{{ url_for(request.endpoint) }}">Clear</a>{% endif %}</form>{% endmacro %}
+
+{% macro pager(page) %}{% if page.pages > 1 %}{% set args = request.args.to_dict() %}{% if args.pop('page', none) %}{% endif %}
+<nav class="pager" aria-label="Pages"><span class="sub">{% if page.items %}Showing {{ page.first }}–{{ page.last }} of {{ page.total }}{% else %}Nothing on this page{% endif %}</span>
+<div class="steps">{{ step("‹ Previous", [page.page - 1, page.pages]|min, args) }}
+{% if page.items %}<span class="sub d-md-none">Page {{ page.page }} of {{ page.pages }}</span>{% endif %}
+{% for n in page.iter_pages() %}{% if n == page.page %}<span class="btn btn-brand d-none d-md-inline-block" aria-current="page">{{ n }}</span>{% elif n %}<a class="btn btn-line d-none d-md-inline-block" href="{{ url_for(request.endpoint, page=n, **args) }}" aria-label="Page {{ n }}">{{ n }}</a>{% else %}<span class="sub d-none d-md-inline">…</span>{% endif %}{% endfor %}
+{{ step("Next ›", page.next_num, args) }}</div></nav>{% endif %}{% endmacro %}
+
+{# Previous or Next. With no page to go to, it is grey and cannot be clicked. #}
+{% macro step(label, number, args) %}{% if number %}<a class="btn btn-line" href="{{ url_for(request.endpoint, page=number, **args) }}">{{ label }}</a>{% else %}<span class="btn btn-line disabled" role="link" aria-disabled="true">{{ label }}</span>{% endif %}{% endmacro %}
+
+{# Pages that belong together. The heading picks the group, and "here" is the page that is open. #}
+{% set TABS = {
+ 'Orders': [('orders', 'All orders'), ('pipeline', 'Board')],
+ 'Payments': [('payments', 'Inbox'), ('reconcile', 'Matching'), ('proofs', 'Proofs')],
+ 'Customers': [('customers', 'All customers'), ('collections', 'Collections')],
+ 'Purchases': [('purchases', 'Purchases'), ('suppliers', 'Suppliers')]} %}
+{% macro tabs(group, here) %}<nav class="tabs" aria-label="{{ group }} pages">{% for page, label in TABS[group] if has(page) %}<a href="{{ url_for(page) }}"{% if page == here %} class="on" aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>{% endmacro %}
+
+{# A heading, with "Show phone numbers" beside it on the pages that hide phone numbers. #}
+{% macro heading(text, phones=false) %}{% if phones %}<div class="d-flex flex-wrap flex-lg-nowrap justify-content-between align-items-center gap-2 mb-1"><h1 class="mb-0">{{ text }}</h1>{{ post(url_for('reveal'), ('Hide' if reveal else 'Show') ~ ' phone numbers', 'btn-line text-nowrap') }}</div>{% else %}<h1 class="mb-1">{{ text }}</h1>{% endif %}{% endmacro %}
+
+{% macro title(text, about="", here="", phones=false) %}<div class="mb-3">{{ heading(text, phones) }}{% if here %}{{ tabs(text, here) }}{% endif %}{% if about %}<div class="sub">{{ about }}</div>{% endif %}{% if caller %}<div class="acts mt-2 d-flex flex-wrap align-items-center gap-2">{{ caller() }}</div>{% endif %}</div>{% endmacro %}
+
+{% macro stat(label, value, note="", href="") %}<div class="col-6 col-lg-3"><div class="card-x stat h-100"><div class="l">{% if href %}<a href="{{ href }}">{{ label }}</a>{% else %}{{ label }}{% endif %}</div><div class="v">{{ value }}</div>{% if note %}<small class="sub">{{ note }}</small>{% endif %}</div></div>{% endmacro %}
+
+{% macro trend(rows) %}
+{# Sales and cash received for six months. Hover or focus a month to read it; the table has every figure. #}
+{% set top = [rows|map(attribute='sales')|max, rows|map(attribute='cash')|max, 1]|max %}
+<div class="legend"><span class="s1">Sales</span><span class="s2">Cash received</span></div>
+<div class="bars">{% for r in rows %}<div class="month" tabindex="0"><div class="pair"><i class="s1" style="height:{{ (r.sales / top * 100)|round(1) }}%"></i><i class="s2" style="height:{{ (r.cash / top * 100)|round(1) }}%"></i></div><small>{{ r.name }}</small>
+<div class="tip"><b>{{ r.name }}</b><br>Sales {{ r.sales|tk }}<br>Cash {{ r.cash|tk }}</div></div>{% endfor %}</div>
+<details class="mt-2"><summary class="sub small">Show as a table</summary><table class="table table-sm mb-0"><tr><th>Month</th><th class="text-end">Sales</th><th class="text-end">Cash received</th></tr>
+{% for r in rows %}<tr><td>{{ r.name }}</td><td class="text-end">{{ r.sales|tk }}</td><td class="text-end">{{ r.cash|tk }}</td></tr>{% endfor %}</table></details>
+{% endmacro %}

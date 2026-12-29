@@ -1,0 +1,10 @@
+.env
+*.db
+instance/
+__pycache__/
+.venv/
+venv/
+.pytest_cache/
+*service-account*.json
+service_account*.json
+google-key.json

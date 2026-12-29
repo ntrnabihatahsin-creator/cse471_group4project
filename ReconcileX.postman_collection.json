@@ -1,0 +1,366 @@
+{
+ "info": {
+  "name": "ReconcileX",
+  "description": "Start the site on port 5001 first. The website never shows the API key. To copy the demo shop's key, run this in PowerShell in the project folder, then paste it into api_key in the collection variables:\n\n    .\\.venv\\Scripts\\python.exe -c \"from app import app; from models import User; app.app_context().push(); print(User.query.filter_by(is_demo=True).first().api_key)\" | Set-Clipboard\n\nDo not export or share this collection with your keys inside.",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base_url",
+   "value": "http://127.0.0.1:5001"
+  },
+  {
+   "key": "api_key",
+   "value": ""
+  },
+  {
+   "key": "order",
+   "value": "ORD1001"
+  },
+  {
+   "key": "brevo_key",
+   "value": ""
+  },
+  {
+   "key": "brevo_sender",
+   "value": ""
+  },
+  {
+   "key": "your_email",
+   "value": ""
+  },
+  {
+   "key": "ocrspace_key",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "ReconcileX API",
+   "item": [
+    {
+     "name": "Products",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-API-Key",
+        "value": "{{api_key}}"
+       }
+      ],
+      "url": "{{base_url}}/api/products"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200 or 201\", () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "New order",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-API-Key",
+        "value": "{{api_key}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{base_url}}/api/orders",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Maliha Noor\",\n  \"phone\": \"01700000772\",\n  \"address\": \"Mirpur, Dhaka\",\n  \"advance\": 300,\n  \"items\": [\n    {\n      \"sku\": \"KRT-RED\",\n      \"qty\": 1\n    }\n  ]\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+         "pm.collectionVariables.set(\"order\", pm.response.json().code);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "One order",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-API-Key",
+        "value": "{{api_key}}"
+       }
+      ],
+      "url": "{{base_url}}/api/orders/{{order}}"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200 or 201\", () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Latest orders",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-API-Key",
+        "value": "{{api_key}}"
+       }
+      ],
+      "url": "{{base_url}}/api/orders"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200 or 201\", () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Read a payment message (saves nothing)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-API-Key",
+        "value": "{{api_key}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{base_url}}/api/payments/read",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"text\": \"You have received Tk 300.00 from 01700000772. Fee Tk 0.00. TrxID DEMPSTM4N1 at 22/12/2026 14:30\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200 or 201\", () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Save a payment",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-API-Key",
+        "value": "{{api_key}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{base_url}}/api/payments",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"source\": \"merchant\",\n  \"text\": \"You have received Tk 300.00 from 01700000772. Fee Tk 0.00. TrxID DEMPSTM4N1 at 22/12/2026 14:30\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Today",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-API-Key",
+        "value": "{{api_key}}"
+       }
+      ],
+      "url": "{{base_url}}/api/today"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200 or 201\", () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Report for this month",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-API-Key",
+        "value": "{{api_key}}"
+       }
+      ],
+      "url": "{{base_url}}/api/report"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200 or 201\", () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Wrong key is refused",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": "{{base_url}}/api/orders"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 401\", () => pm.response.to.have.status(401));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Wrong data is refused",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-API-Key",
+        "value": "{{api_key}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{base_url}}/api/orders",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"phone\": \"12\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "External APIs",
+   "item": [
+    {
+     "name": "Brevo: send one email",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "api-key",
+        "value": "{{brevo_key}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "https://api.brevo.com/v3/smtp/email",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"sender\": {\n    \"email\": \"{{brevo_sender}}\",\n    \"name\": \"ReconcileX\"\n  },\n  \"to\": [\n    {\n      \"email\": \"{{your_email}}\"\n    }\n  ],\n  \"subject\": \"ReconcileX test\",\n  \"htmlContent\": \"<p>It works.</p>\"\n}"
+      }
+     }
+    },
+    {
+     "name": "OCR.space: read one image",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "apikey",
+        "value": "{{ocrspace_key}}"
+       }
+      ],
+      "url": "https://api.ocr.space/parse/image",
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "file",
+         "type": "file",
+         "src": []
+        },
+        {
+         "key": "OCREngine",
+         "value": "2",
+         "type": "text"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

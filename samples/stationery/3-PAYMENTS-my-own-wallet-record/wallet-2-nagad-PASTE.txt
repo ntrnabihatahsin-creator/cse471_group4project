@@ -1,0 +1,7 @@
+Money Received.
+Amount: Tk 520.00
+Sender: 01700002117
+Ref: N/A
+TxnID: 7X6HT2WE
+Balance: Tk 8,410.20
+25/12/2026 15:25

@@ -1,0 +1,33 @@
+{% import "ui.html" as ui with context %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}ReconcileX{% endblock %}</title><meta name="description" content="ReconcileX: orders, payments, stock and profit for online sellers.">
+<link rel="icon" href="{{ url_for('static', filename='icon.svg') }}">
+<link href="{{ url_for('static', filename='bootstrap.min.css') }}" rel="stylesheet">
+<link href="{{ url_for('static', filename='style.css', v=style_version) }}" rel="stylesheet"></head><body>
+{% macro nav(page, icon, label, also=()) %}{% set here = request.endpoint == page or request.endpoint in also %}{% if has(page) %}<a class="nl{{ ' on' if here }}"{% if here %} aria-current="page"{% endif %} href="{{ url_for(page) }}"><i class="bi bi-{{ icon }}" aria-hidden="true"></i>{{ label }}</a>{% endif %}{% endmacro %}
+<nav class="sidebar" id="side" aria-label="Main menu">
+ <a class="brand" href="{{ url_for('dashboard') }}"><span class="logo"><i class="bi bi-arrow-left-right" aria-hidden="true"></i></span><span>Reconcile<b>X</b></span></a>
+ {# The names in brackets are pages inside a tab or a link. They keep the same menu item lit. #}
+ {{ nav('dashboard','grid','Home',('today_page',)) }}
+ <div class="nav-h">Selling</div>
+ {{ nav('orders','clipboard-check','Orders',('pipeline','order_new','order_detail','order_import')) }}
+ {{ nav('payments','credit-card','Payments',('reconcile','reconcile_review','proofs','payments_read','payments_save','payment_edit')) }}
+ {{ nav('customers','people','Customers',('customer_detail','collections')) }}
+ <div class="nav-h">Stock</div>
+ {{ nav('inventory','box-seam','Inventory',('product_edit',)) }}
+ {{ nav('purchases','box','Purchases',('purchase_detail','purchase_save','suppliers','supplier_detail')) }}
+ <div class="nav-h">Money</div>
+ {{ nav('cash','wallet2','Cash and courier') }}{{ nav('profit','graph-up','Profit and pricing') }}
+ {{ nav('expenses','receipt','Expenses and VAT',('expense_edit',)) }}{{ nav('reports','bar-chart','Reports',('report_records',)) }}
+ {{ nav('assistant_page','shield-check','Ask AI') }}
+ <div class="nav-h">Account</div>{{ nav('settings_page','sliders','Settings') }}
+ <form class="out" method="post" action="{{ url_for('logout') }}">{{ csrf_field() }}<button class="nl"><i class="bi bi-box-arrow-left" aria-hidden="true"></i>Sign out</button></form>
+</nav>
+<div class="main">
+ <header class="topbar"><div class="d-flex align-items-center gap-2"><button class="btn btn-sm d-lg-none" id="menu" aria-controls="side" aria-expanded="false"><span aria-hidden="true">&#9776;</span><span class="visually-hidden">Menu</span></button>
+  <i class="bi bi-shop" aria-hidden="true"></i><b>{{ user.shop }}</b>{% if user.owner_name %}<span class="sub d-none d-md-inline">{{ user.owner_name }}</span>{% endif %}</div></header>
+ <main class="content">
+  {% if user.is_demo %}<p class="demo-note">Demo shop. Every name, number and payment here is made up. Anyone can change it.</p>{% endif %}
+  {% for colour, text in get_flashed_messages(with_categories=true) %}<div class="alert alert-{{ colour }} py-2" role="status">{{ text }}</div>{% endfor %}
+  {% block body %}{% endblock %}
+ </main></div>
+<script src="{{ url_for('static', filename='app.js', v=style_version) }}" defer></script></body></html>

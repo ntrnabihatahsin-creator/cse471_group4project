@@ -1,0 +1,6 @@
+{% set heading = "Create your shop" %}{% extends "guest.html" %}{% block body %}
+<form method="post">{{ csrf_field() }}<label class="form-label" for="shop">Shop name</label><input id="shop" name="shop" maxlength="80" class="form-control mb-3" required>
+<label class="form-label" for="email">Email address</label><input id="email" name="email" type="email" autocomplete="username" class="form-control mb-3" required>
+<label class="form-label" for="password">Password (at least 8 characters)</label><input id="password" name="password" type="password" minlength="8" autocomplete="new-password" class="form-control mb-3" required>
+<button class="btn btn-brand w-100 py-2">Create account</button></form>
+<p class="text-center mt-4"><a href="{{ url_for('login') }}">I already have an account</a></p>{% endblock %}

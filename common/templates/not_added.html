@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}{{ title }} · ReconcileX{% endblock %}{% block body %}
+{{ ui.title(title, "The site is being put together. These are its features.") }}
+<div class="card-x">{% for code, name, state in features %}<div class="todo px-0"><span class="grow">{{ code }} {{ name }}</span><span class="tag{{ {'Ready': '', 'Not added yet': ' gray'}.get(state, ' warn') }}">{{ state }}</span></div>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,180 @@
+{
+ "payment-01.jpg": {
+  "txn_id": "JZDE8GXD",
+  "amount": 690.0,
+  "date": "2026-02-14 08:05",
+  "provider": "Nagad",
+  "style": "sms",
+  "kind": "payment"
+ },
+ "payment-02.jpg": {
+  "txn_id": "ODZDOC9IS0",
+  "amount": 4859.5,
+  "date": "2026-11-18 06:06",
+  "provider": "bKash",
+  "style": "app",
+  "kind": "payment"
+ },
+ "payment-03.jpg": {
+  "txn_id": "EDN581U33X",
+  "amount": 6890.5,
+  "date": "2026-10-03 10:33",
+  "provider": "Rocket",
+  "style": "dark app",
+  "kind": "payment"
+ },
+ "payment-04.jpg": {
+  "txn_id": "SEH60KVJ",
+  "amount": 2284.5,
+  "date": "2026-09-25 19:50",
+  "provider": "Nagad",
+  "style": "stacked",
+  "kind": "payment"
+ },
+ "payment-05.jpg": {
+  "txn_id": "53EFR4ED",
+  "amount": 22205.5,
+  "date": "2026-12-10 13:56",
+  "provider": "Nagad",
+  "style": "bangla",
+  "kind": "payment"
+ },
+ "payment-06.jpg": {
+  "txn_id": "KH5DNSIP",
+  "amount": 550.0,
+  "date": "2026-07-15 18:17",
+  "provider": "Nagad",
+  "style": "sms",
+  "kind": "payment"
+ },
+ "payment-07.jpg": {
+  "txn_id": "0WYOJFLJ",
+  "amount": 3922.0,
+  "date": "2026-05-06 10:00",
+  "provider": "Nagad",
+  "style": "app",
+  "kind": "payment"
+ },
+ "payment-08.jpg": {
+  "txn_id": "UI6D39ZZ",
+  "amount": 6557.0,
+  "date": "2026-04-02 03:13",
+  "provider": "Nagad",
+  "style": "dark app",
+  "kind": "payment"
+ },
+ "payment-09.jpg": {
+  "txn_id": "DGAJ8GXB",
+  "amount": 3507.0,
+  "date": "2026-05-21 12:38",
+  "provider": "Nagad",
+  "style": "stacked",
+  "kind": "payment"
+ },
+ "payment-10.jpg": {
+  "txn_id": "5344TFJGVQ",
+  "amount": 660.0,
+  "date": "2026-06-17 05:44",
+  "provider": "bKash",
+  "style": "bangla",
+  "kind": "payment"
+ },
+ "receipt-01.jpg": {
+  "receipt_no": "MM-8973",
+  "supplier": "Mirpur Fabrics",
+  "items": [
+   [
+    "Jute Tote Bag",
+    13,
+    230
+   ],
+   [
+    "Nakshi Kantha Quilt",
+    13,
+    1700
+   ]
+  ],
+  "kind": "receipt"
+ },
+ "receipt-02.jpg": {
+  "receipt_no": "TC-557",
+  "supplier": "Narsingdi Textile",
+  "items": [
+   [
+    "Cotton Scarf",
+    9,
+    140
+   ],
+   [
+    "Brass Earrings",
+    18,
+    95
+   ],
+   [
+    "Nakshi Kantha Quilt",
+    13,
+    1710
+   ]
+  ],
+  "kind": "receipt"
+ },
+ "receipt-03.jpg": {
+  "receipt_no": "TC-8007",
+  "supplier": "Mirpur Fabrics",
+  "items": [
+   [
+    "Nakshi Kantha Quilt",
+    13,
+    1700
+   ],
+   [
+    "Brass Earrings",
+    9,
+    90
+   ],
+   [
+    "White Panjabi 42",
+    9,
+    765
+   ],
+   [
+    "Jamdani Saree",
+    8,
+    2105
+   ]
+  ],
+  "kind": "receipt"
+ },
+ "chat-01.jpg": {
+  "name": "Nusrat",
+  "phone": "01700001389",
+  "items": [
+   [
+    "Blue Kurti L",
+    2
+   ],
+   [
+    "Cotton Scarf",
+    4
+   ]
+  ],
+  "advance": 0,
+  "kind": "chat"
+ },
+ "chat-02.jpg": {
+  "name": "Sabbir",
+  "phone": "01700007588",
+  "items": [
+   [
+    "Brass Earrings",
+    1
+   ],
+   [
+    "White Panjabi 42",
+    2
+   ]
+  ],
+  "advance": 0,
+  "kind": "chat"
+ }
+}

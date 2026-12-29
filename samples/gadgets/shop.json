@@ -1,0 +1,39 @@
+{
+ "about": "DEMO ONLY. Every name, number, address, ID and amount here is made up.",
+ "email": "owner@charge-point.example",
+ "shop_phone": "01700005000",
+ "seed": 475,
+ "settings": {"shop": "Charge Point", "owner_name": "Rakibul Hasan", "opening_cash": 60000, "vat_rate": 7.5, "target_margin": 25, "courier_fee": 80, "profit_goal": 15000},
+ "delivery": [70, 130], "packaging": 12, "past_orders": 130, "regulars": 7, "repeat_share": 0.35, "lines": [1, 1, 1, 2], "quantities": [1, 1, 1, 2],
+ "cancelled": [18, 57, 99], "vat_paid": 5000,
+ "returned": {"11": ["Not working", false], "40": ["Wrong model", true], "63": ["Not working", false], "85": ["Customer did not receive", true], "112": ["Changed their mind", true]},
+ "suppliers": [["Motijheel Mobile Import", "01700005901"], ["Bashundhara Gadget Hub", "01700005902"]],
+ "receipts": ["MM-", "BG-"],
+ "products": [
+  ["CHG-20W", "Fast Charger", "20W", 420, 690, 20, 5, 0], ["CHG-33W", "Fast Charger", "33W", 610, 950, 14, 4, 0], ["CBL-C", "Type-C Cable", "1m", 90, 190, 50, 12, 0], ["CBL-LGT", "Lightning Cable", "1m", 140, 290, 30, 8, 0],
+  ["PWR-10K", "Power Bank", "10000mAh", 980, 1450, 12, 3, 0], ["PWR-20K", "Power Bank", "20000mAh", 1550, 2200, 8, 2, 0], ["CSE-CLR", "Clear Phone Case", "", 60, 160, 40, 10, 0], ["GLS-TMP", "Tempered Glass", "", 45, 130, 50, 12, 0],
+  ["EAR-WRD", "Wired Earphone", "", 170, 320, 25, 6, 1], ["EAR-TWS", "Wireless Earbuds", "Black", 890, 1390, 14, 4, 1], ["SPK-MIN", "Mini Speaker", "", 640, 990, 10, 3, 1], ["WTC-SMT", "Smart Watch", "Black", 1450, 2150, 8, 2, 1],
+  ["HLD-CAR", "Car Phone Holder", "", 180, 350, 18, 5, 1], ["LGT-RNG", "Ring Light", "10 inch", 720, 850, 8, 2, 1], ["TRP-MIN", "Mini Tripod", "", 230, 420, 12, 3, 1], ["MSE-WLS", "Wireless Mouse", "", 340, 560, 12, 3, 1]],
+ "customers": [
+  ["Fahim Shahriar", "01700005101", "Bashundhara, Dhaka"], ["Tasmia Hossain", "01700005102", "Mirpur 11, Dhaka"], ["Arafat Rahman", "01700005103", "Sector 13, Uttara, Dhaka"], ["Nabil Chowdhury", "01700005104", "Nasirabad, Chattogram"],
+  ["Ishrat Jahan", "01700005105", "Dhanmondi 15, Dhaka"], ["Rezaul Karim", "01700005106", "Sonadanga, Khulna"], ["Samiul Alam", "01700005107", "Amberkhana, Sylhet"], ["Zarin Tasnim", "01700005108", "Banasree, Dhaka"],
+  ["Omar Faruk", "01700005109", "Jatrabari, Dhaka"], ["Priya Das", "01700005110", "Wari, Dhaka"], ["Shakil Ahmed", "01700005111", "Savar, Dhaka"], ["Mahir Faisal", "01700005112", "Mohakhali, Dhaka"],
+  ["Anika Bushra", "01700005113", "Motihar, Rajshahi"], ["Tanzim Hasan", "01700005114", "Gulshan 2, Dhaka"], ["Rownak Jahan", "01700005115", "Tongi, Gazipur"], ["Sajid Mahmud", "01700005116", "Badda, Dhaka"], ["Lamisa Karim", "01700005117", "Lalmatia, Dhaka"]],
+ "monthly": [["Rent", 5500, "Small store room"], ["Internet", 1000, "Broadband"], ["Advertising", 3000, "Facebook boost"]],
+ "bills": [
+  [13, 0, "MM-512", 0.5, 5, {"CHG-20W": 10, "CHG-33W": 6, "CBL-C": 25, "PWR-10K": 5, "PWR-20K": 3}],
+  [12, 1, "BG-512", 0.4, -2, {"EAR-TWS": 6, "SPK-MIN": 5, "WTC-SMT": 4, "HLD-CAR": 8}]],
+ "recent": [
+  {"key": "overdue", "ago": 13, "customer": 8, "items": {"PWR-10K": 1}, "advance": 500, "promised": -6, "payments": [[14, "merchant", "bKash", 500, "DMA5K2R8QT"]], "status": "confirmed"},
+  {"key": "installments", "ago": 10, "customer": 13, "items": {"WTC-SMT": 1, "EAR-TWS": 1}, "source": "manual", "terms": "3 installments", "promised": -1, "installments": 3, "status": "confirmed"},
+  {"key": "returned", "ago": 9, "customer": 5, "items": {"SPK-MIN": 1}, "payments": [[15, "merchant", "Nagad", "total", "5M8WQ4RA"]], "status": "returned", "courier": "Pathao", "reason": "Not working"},
+  {"key": "courier holds cash", "ago": 6, "customer": 11, "items": {"PWR-20K": 1}, "advance": 700, "payments": [[15, "merchant", "bKash", 700, "DMC8N6P3VX"]], "status": "delivered", "courier": "RedX"},
+  {"key": "edited", "ago": 3, "customer": 1, "items": {"CHG-33W": 1}, "advance": 300, "payments": [[15, "buyer", "bKash", 800, "DME2R9H7WK"], [16, "merchant", "bKash", 300, "DME2R9H7WK"]]},
+  {"key": "waiting for wallet", "ago": 2, "customer": 16, "items": {"EAR-TWS": 1}, "advance": 400, "payments": [[14, "buyer", "bKash", 400, "DMF6T3J4YC"]]},
+  {"key": "packed", "ago": 1, "customer": 0, "items": {"CBL-C": 2, "GLS-TMP": 2}, "payments": [[15, "merchant", "bKash", "total", "DMG7V2Q9NB"]], "status": "packed"},
+  {"key": "new", "ago": 0, "customer": 7, "items": {"HLD-CAR": 1, "TRP-MIN": 1}, "advance": 200}],
+ "unknown_payments": [[1, "Nagad", 455, "01700009905", "4T7KP9XE"]],
+ "due": [["Rent", 5500, "Small store room", 3], ["Advertising", 1500, "New year boost", null]],
+ "counted": {"GLS-TMP": 30},
+ "draft": [1, "BG-513", {"MSE-WLS": 8, "TRP-MIN": 6}]
+}

@@ -1,0 +1,41 @@
+{
+ "about": "DEMO ONLY. Every name, number, address, ID and amount here is made up.",
+ "email": "owner@mayer-ranna.example",
+ "shop_phone": "01700004000",
+ "seed": 474,
+ "settings": {"shop": "Mayer Ranna", "owner_name": "Selina Akhter", "opening_cash": 30000, "vat_rate": 5, "target_margin": 30, "courier_fee": 70, "profit_goal": 12000},
+ "delivery": [60, 130], "packaging": 25, "past_orders": 110, "regulars": 9, "repeat_share": 0.65, "lines": [1, 2, 2, 3], "quantities": [1, 1, 2, 2],
+ "cancelled": [21, 64], "vat_paid": 2500,
+ "returned": {"30": ["Jar broken in delivery", false], "72": ["Customer did not receive", false]},
+ "suppliers": [["Rajshahi Mango Garden", "01700004901"], ["Sundarban Honey House", "01700004902"], ["Karwan Bazar Spice", "01700004903"]],
+ "receipts": ["RM-", "SH-", "KS-"],
+ "products": [
+  ["PIC-MNG-S", "Mango Pickle", "250g", 95, 180, 24, 6, 0, 210], ["PIC-MNG-L", "Mango Pickle", "500g", 170, 320, 18, 5, 0, 210], ["PIC-OLV", "Olive Pickle", "250g", 90, 170, 20, 5, 0, 180],
+  ["PIC-GRL", "Garlic Pickle", "250g", 110, 210, 18, 5, 0, 180], ["AMS-ROL", "Amshotto", "200g", 120, 230, 16, 4, 0, 120], ["HON-SUN-S", "Sundarban Honey", "250g", 260, 420, 16, 4, 1, 600],
+  ["HON-SUN-L", "Sundarban Honey", "500g", 500, 790, 12, 3, 1, 600], ["GHE-COW", "Cow Ghee", "400g", 620, 880, 10, 3, 1, 150], ["GUR-DAT", "Date Gur", "1kg", 260, 400, 14, 4, 1, 45],
+  ["SPC-GRM", "Garam Masala", "100g", 85, 160, 25, 6, 2, 300], ["SPC-CHL", "Chili Powder", "200g", 80, 140, 25, 6, 2, 300], ["SPC-TRM", "Turmeric Powder", "200g", 70, 125, 25, 6, 2, 300],
+  ["CHN-MIX", "Homemade Chanachur", "300g", 75, 140, 30, 8, 2, 20], ["NRK-NAR", "Coconut Naru", "12 pcs", 110, 220, 15, 4, 2, 9], ["PTH-NKS", "Nakshi Pitha Box", "20 pcs", 240, 450, 10, 3, 2, 14]],
+ "customers": [
+  ["Shirin Sultana", "01700004101", "Road 8, Dhanmondi, Dhaka"], ["Habibur Rahman", "01700004102", "Mirpur 6, Dhaka"], ["Papia Sarker", "01700004103", "Sector 4, Uttara, Dhaka"], ["Rokeya Begum", "01700004104", "Khilgaon, Dhaka"],
+  ["Asif Iqbal", "01700004105", "GEC Circle, Chattogram"], ["Nargis Parvin", "01700004106", "House 12, Banani, Dhaka"], ["Kamrul Hasan", "01700004107", "Zindabazar, Sylhet"], ["Farida Yasmin", "01700004108", "Mohammadpur, Dhaka"],
+  ["Sumon Mia", "01700004109", "Boyra, Khulna"], ["Laila Arjuman", "01700004110", "Tongi, Gazipur"], ["Nazmul Huda", "01700004111", "Bashundhara, Dhaka"], ["Shampa Rani", "01700004112", "Rampura, Dhaka"],
+  ["Mizanur Rahman", "01700004113", "Kazla, Rajshahi"], ["Hasina Mumtaz", "01700004114", "Gulshan 1, Dhaka"], ["Bilkis Banu", "01700004115", "Savar, Dhaka"], ["Tareq Aziz", "01700004116", "Lalbagh, Dhaka"]],
+ "monthly": [["Kitchen gas", 1400, "Two cylinders"], ["Salary", 5000, "Kitchen helper"], ["Internet", 800, "Home broadband"], ["Advertising", 1200, "Facebook boost"]],
+ "bills": [
+  [13, 0, "RM-512", 0.5, 8, {"PIC-MNG-S": 12, "PIC-MNG-L": 8, "PIC-OLV": 10, "AMS-ROL": 8}],
+  [13, 1, "SH-512", 0.6, 4, {"HON-SUN-S": 8, "HON-SUN-L": 6, "GHE-COW": 6, "GUR-DAT": 8}],
+  [12, 2, "KS-512", 1, null, {"SPC-GRM": 12, "SPC-CHL": 12, "CHN-MIX": 20, "NRK-NAR": 10, "PTH-NKS": 6}]],
+ "recent": [
+  {"key": "overdue", "ago": 12, "customer": 9, "items": {"GHE-COW": 1, "SPC-GRM": 2}, "advance": 300, "promised": -4, "payments": [[14, "merchant", "bKash", 300, "DLA4K8M2QT"]], "status": "confirmed"},
+  {"key": "delayed", "ago": 11, "customer": 6, "items": {"HON-SUN-L": 1}, "status": "dispatched", "courier": "Pathao"},
+  {"key": "returned", "ago": 10, "customer": 12, "items": {"PIC-MNG-L": 1}, "payments": [[15, "merchant", "Nagad", "total", "6K9TR3WE"]], "status": "returned", "courier": "RedX", "reason": "Address was wrong"},
+  {"key": "courier holds cash", "ago": 7, "customer": 13, "items": {"HON-SUN-L": 1, "GUR-DAT": 1}, "advance": 400, "payments": [[15, "merchant", "bKash", 400, "DLC6N3P9VX"]], "status": "delivered", "courier": "Steadfast"},
+  {"key": "waiting for wallet", "ago": 4, "customer": 2, "items": {"PTH-NKS": 1}, "advance": 200, "payments": [[14, "buyer", "bKash", 200, "DLE7R4H8WK"]]},
+  {"key": "packed", "ago": 1, "customer": 0, "items": {"PIC-MNG-S": 2, "CHN-MIX": 2}, "payments": [[15, "merchant", "bKash", "total", "DLG9T6J3YC"]], "status": "packed"},
+  {"key": "form", "ago": 1, "customer": 10, "items": {"SPC-CHL": 2, "SPC-TRM": 2}, "source": "form", "status": "confirmed"},
+  {"key": "new", "ago": 0, "customer": 5, "items": {"HON-SUN-S": 1, "AMS-ROL": 1}, "advance": 200}],
+ "unknown_payments": [[1, "bKash", 325, "01700009904", "DLH3V7Q5NB"]],
+ "due": [["Salary", 5000, "Kitchen helper", 4], ["Glass jars", 1800, "100 jars", 6]],
+ "counted": {"NRK-NAR": 8},
+ "draft": [0, "RM-513", {"PIC-GRL": 12, "PIC-OLV": 10}]
+}
