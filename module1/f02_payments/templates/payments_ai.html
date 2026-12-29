@@ -1,0 +1,7 @@
+{# Read with AI: the same fields as the form below it, with ai=1. Its own form, so nothing goes to Google by accident. #}
+<details class="card-x mb-3"><summary>Read with AI (a second reader for unclear screenshots)</summary>
+<form method="post" action="{{ url_for('payments_read') }}" enctype="multipart/form-data" class="mt-3">{{ csrf_field() }}<input type="hidden" name="ai" value="1">
+<p class="alert alert-warning py-2">These messages and screenshots go to Google Gemini, an outside service. On its free plan, people at Google may read them. Use made-up samples only. Phone numbers are taken out of pasted messages, but not out of screenshots.</p>
+<fieldset class="d-flex flex-wrap gap-3 mb-3"><legend class="form-label fs-6">Who sent this?</legend><label><input type="radio" name="source" value="buyer" checked> A customer's proof (waits for confirmation)</label><label><input type="radio" name="source" value="merchant"> My own wallet record (proves the money arrived)</label></fieldset>
+<div class="row g-3"><div class="col-md-7"><label class="form-label" for="ai-text">Messages</label><textarea id="ai-text" name="text" rows="3" class="form-control"></textarea></div>
+<div class="col-md-5"><label class="form-label" for="ai-images">Screenshots (up to 10)</label><input id="ai-images" type="file" name="images" multiple accept="image/*" class="form-control mb-3"><button class="btn btn-brand w-100">Read with AI</button></div></div></form></details>
