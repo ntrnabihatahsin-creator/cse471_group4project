@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Today · ReconcileX{% endblock %}{% block body %}
+{% call ui.title("Today", "Everything that needs you, most urgent first.") %}
+<a class="btn btn-sm btn-line" href="{{ url_for('dashboard') }}">Back to Home</a>{{ ui.post(url_for('email_now', kind='alerts'), 'Email me this list') }}{{ ui.post(url_for('email_now', kind='monthly'), "Email me last month's report") }}{% endcall %}
+<div class="card-x p-0">{% for i in items %}<a href="{{ url_for(i.page, **i.args) }}" class="todo"><span class="tag {{ {1:'bad',2:'warn',4:'gray'}.get(i.priority,'') }}">{{ i.kind }}</span><span class="grow">{{ i.text }}</span><b>{{ i.amount|tk if i.amount }}</b></a>
+{% else %}<div class="p-4 sub">Nothing needs you. New overdue payments, bills and low stock appear here by themselves.</div>{% endfor %}</div>
+<p class="sub mt-3">Automatic email: {% if user.is_demo %}off in the demo shop{% elif user.notify_email %}{{ user.notify_email }}, {{ 'daily alerts' if user.notify_alerts else 'no alerts' }}, {{ 'monthly report' if user.notify_monthly else 'no monthly report' }}{% else %}no address yet{% endif %}. <a href="{{ url_for('settings_page') }}">Change</a></p>
+{% if mail %}<div class="card-x"><h2 class="h5">Last emails</h2>{% for m in mail %}<div>{{ m.at|dt }} · {{ {'monthly':'Monthly report','alerts':'Alerts'}.get(m.kind, 'Sent by hand') }} {{ m.period|month if m.kind == 'monthly' }} · {{ m.result }}</div>{% endfor %}</div>{% endif %}{% endblock %}

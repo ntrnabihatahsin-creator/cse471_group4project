@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block title %}Home · ReconcileX{% endblock %}{% block body %}
+{% call ui.title("Home") %}<a class="btn btn-brand btn-sm" href="{{ url_for('order_new') }}">New order</a><a class="btn btn-line btn-sm" href="{{ url_for('payments') }}">Add payments</a>{% endcall %}
+
+{# 1. The money: what is here now, and what this month has earned #}
+<div class="hero mb-3"><div class="row g-3">
+<div class="col-md-6"><div>Available cash now</div><div class="big">{{ cash.cash|tk }}</div><small>What you started with, plus money that really reached you, minus what you paid out.</small></div>
+<div class="col-md-6"><div>Estimated profit, {{ month }}</div><div class="big">{{ report.profit|tk }}</div><small>Sales minus every cost: products, courier, packaging, fees, advertising, rent and other bills, and returns. {% if report.vat %}Before VAT. After VAT: {{ report.after_vat|tk }}. {% endif %}<a class="text-reset" href="{{ url_for('profit') }}">See how</a></small></div>
+<div class="col-6"><small>With couriers now</small><div class="fw-semibold">{{ cash.held|tk }}</div></div>
+<div class="col-6"><small>Still due from customers now</small><div class="fw-semibold">{{ expected|tk }}</div></div></div></div>
+
+{# 2. The most urgent tasks. The full list, with its email buttons, is one click away #}
+<div class="card-x mb-3"><div class="d-flex justify-content-between align-items-baseline gap-3"><h2 class="h5">Needs you now</h2><a class="text-nowrap" href="{{ url_for('today_page') }}">{{ 'See all (%d)'|format(total) if total else 'Full list and emails' }}</a></div>
+{% for i in tasks %}<a href="{{ url_for(i.page, **i.args) }}" class="todo px-0"><span class="tag {{ {1:'bad',2:'warn',4:'gray'}.get(i.priority,'') }}">{{ i.kind }}</span><span class="grow">{{ i.text }}</span><b>{{ i.amount|tk if i.amount }}</b></a>
+{% else %}<p class="sub mb-0">Nothing needs you. New overdue payments, bills and low stock appear here by themselves.</p>{% endfor %}</div>
+
+{% if backup_due %}<div class="alert alert-warning d-flex flex-wrap gap-2 align-items-center"><span class="me-auto">{{ backup_due }} Keep a copy in a safe place.</span><a class="btn btn-sm btn-line" href="{{ url_for('backup') }}">Download backup</a></div>{% endif %}
+
+{# 3. Advice from the shop's own records. The rules are in money_guide() in rules.py of F10 #}
+{% if started %}<div class="card-x mb-3" id="guide"><h2 class="h5">Your money guide</h2>
+{% for i in guide %}<div class="todo px-0"><span class="grow"><small class="sub">{{ i.title }}</small><br><b{% if not i.good %} class="text-danger"{% endif %}>{{ i.answer }}</b><br><small class="sub">{{ i.reason }}</small></span><a class="btn btn-sm btn-line" href="{{ url_for(i.page, **i.args) }}">{{ i.button }}</a></div>{% endfor %}
+<p class="sub small mt-3 mb-0">Written by fixed rules from your own records. It is guidance, not professional financial advice.</p></div>{% endif %}
+
+{# 4. The chart and the payments. A shop without any records sees its first steps instead #}
+{% if started %}<div class="row g-3"><div class="col-lg-8"><div class="card-x h-100"><h2 class="h5">Last six months</h2>{{ ui.trend(trend) }}
+<p class="sub small mt-2 mb-0">Sales are orders made in that month, without cancelled or returned ones. Cash is what customers paid you and couriers collected for you, before courier fees and refunds.</p></div></div>
+<div class="col-lg-4"><div class="card-x h-100"><h2 class="h5">Customer payments, all time</h2>
+{% for name, label in [('matched','Matched'),('review','Needs review'),('unmatched','No clear match')] %}<a class="todo px-0 flex-nowrap" href="{{ url_for('reconcile', status=name, _anchor='list') }}"><span class="grow">{{ label }}</span><b>{{ matching[name] }}</b></a>
+{% endfor %}<p class="sub small mt-3 mb-0"><a href="{{ url_for('reconcile', status='waiting', _anchor='list') }}">Still waiting for your own wallet record: {{ waiting }}</a>. Courier cash is not counted here.</p></div></div></div>
+{% else %}<div class="card-x"><h2 class="h5">Start your shop</h2><ol class="mb-0 lh-lg">
+<li><a href="{{ url_for('inventory') }}">Add your first product</a>{% if products %} <span class="tag">Done</span>{% endif %}</li>
+<li><a href="{{ url_for('order_new') }}">Make an order</a>: type it, or paste a customer's chat</li>
+<li><a href="{{ url_for('payments') }}">Add a payment</a>: paste a message, or choose a screenshot</li></ol></div>{% endif %}{% endblock %}
