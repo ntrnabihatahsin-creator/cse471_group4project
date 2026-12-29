@@ -90,8 +90,10 @@ def reset_links():
 
 
 def site_address():
-    """From the settings, not from the browser: a faked address must never get into an email. Render sets its own."""
-    return (os.environ.get("SITE_URL") or os.environ.get("RENDER_EXTERNAL_URL") or "http://127.0.0.1:5001").rstrip("/")
+    """From the settings, not from the browser: a faked address must never get into an email. Vercel and Render set their own."""
+    vercel = os.environ.get("VERCEL_PROJECT_PRODUCTION_URL")       # without https://, such as reconcilex.vercel.app
+    return (os.environ.get("SITE_URL") or (vercel and "https://" + vercel) or os.environ.get("RENDER_EXTERNAL_URL")
+            or "http://127.0.0.1:5001").rstrip("/")
 
 
 @app.route("/forgot", methods=["GET", "POST"])

@@ -795,3 +795,20 @@ def test_only_the_admin_opens_the_admin_page(shop, boss, monkeypatch):
     ensure_admin()
     assert boss.get("/admin").location == "/login"
     assert app.test_client().post("/login", data=dict(email=ADMIN_ID, password="another-long-one")).location == "/admin"
+
+
+def test_email_links_use_the_address_of_the_website(monkeypatch):
+    from common.auth import site_address
+    for name in ("SITE_URL", "VERCEL_PROJECT_PRODUCTION_URL", "RENDER_EXTERNAL_URL"):
+        monkeypatch.delenv(name, raising=False)
+    assert site_address() == "http://127.0.0.1:5001"
+    monkeypatch.setenv("VERCEL_PROJECT_PRODUCTION_URL", "shop.vercel.app")
+    assert site_address() == "https://shop.vercel.app"
+    monkeypatch.setenv("SITE_URL", "https://my-shop.example/")
+    assert site_address() == "https://my-shop.example"
+
+
+def test_an_upload_that_is_too_large_gets_a_clear_message(shop):
+    big = (io.BytesIO(b"x" * (4 * 1024 * 1024 + 1)), "big.jpg")
+    reply = shop.post("/payments/read", data=dict(images=big), content_type="multipart/form-data")
+    assert reply.status_code == 413 and "up to 4 MB" in reply.text
